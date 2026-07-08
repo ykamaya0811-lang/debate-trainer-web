@@ -1,0 +1,640 @@
+:root {
+  --bg: #f6f7f2;
+  --surface: #ffffff;
+  --surface-strong: #eef4f1;
+  --ink: #17201d;
+  --muted: #66736f;
+  --line: #dce3df;
+  --teal: #1c7c6b;
+  --teal-dark: #105e52;
+  --amber: #c6811f;
+  --coral: #c94f3d;
+  --navy: #213d63;
+  --danger: #9f2e2e;
+  --shadow: 0 18px 50px rgba(27, 43, 37, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(90deg, rgba(28, 124, 107, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(33, 61, 99, 0.06) 1px, transparent 1px),
+    var(--bg);
+  background-size: 36px 36px;
+  color: var(--ink);
+  font-family:
+    "Yu Gothic UI",
+    "Hiragino Kaku Gothic ProN",
+    Meiryo,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.setup-panel {
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.brand-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.brand-mark {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.brand-mark span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  border-radius: 99px;
+}
+
+.brand-mark span:nth-child(1) {
+  top: 14px;
+  background: var(--teal);
+}
+
+.brand-mark span:nth-child(2) {
+  top: 25px;
+  width: 20px;
+  background: var(--amber);
+}
+
+.brand-mark span:nth-child(3) {
+  bottom: 13px;
+  background: var(--navy);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.brand-row h1 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.brand-row p,
+#activeMeta,
+.empty-state p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.settings-form {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-group {
+  display: grid;
+  gap: 8px;
+}
+
+.group-title {
+  color: #34443f;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+select {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 74px;
+  padding: 11px 12px;
+  line-height: 1.6;
+}
+
+select:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(28, 124, 107, 0.14);
+}
+
+.segmented {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f4f7f5;
+  padding: 4px;
+}
+
+.segmented.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.segmented.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.segmented label {
+  min-width: 0;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  display: grid;
+  min-height: 34px;
+  place-items: center;
+  border-radius: 6px;
+  color: #51615d;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.segmented input:checked + span {
+  background: var(--surface);
+  color: var(--teal-dark);
+  box-shadow: 0 4px 14px rgba(23, 32, 29, 0.08);
+}
+
+.theme-control {
+  display: none;
+}
+
+.theme-suggestions {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-chip {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 10px 11px;
+  color: var(--ink);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.theme-chip:hover,
+.theme-chip.is-selected {
+  border-color: var(--teal);
+  background: #eef8f5;
+}
+
+.stance-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.primary-action,
+.secondary-action,
+.ghost-button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.primary-action {
+  background: var(--teal);
+  color: white;
+  box-shadow: 0 10px 24px rgba(28, 124, 107, 0.22);
+}
+
+.primary-action:hover {
+  background: var(--teal-dark);
+}
+
+.primary-action.compact {
+  min-width: 96px;
+}
+
+.secondary-action {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondary-action:hover,
+.ghost-button:hover {
+  border-color: #bcc9c4;
+  background: #f4f7f5;
+}
+
+.secondary-action.danger {
+  color: var(--danger);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+  box-shadow: none;
+}
+
+.debate-workspace {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: 22px;
+  gap: 14px;
+}
+
+.match-header,
+.training-board,
+.composer,
+.coach-panel,
+.score-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.match-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+}
+
+.eyebrow {
+  margin-bottom: 5px;
+  color: var(--teal-dark);
+  font-size: 0.73rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#activeTheme {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  line-height: 1.35;
+}
+
+.match-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(74px, 1fr));
+  gap: 8px;
+}
+
+.match-stats div {
+  display: grid;
+  place-items: center;
+  min-height: 62px;
+  border-radius: 8px;
+  background: var(--surface-strong);
+}
+
+.match-stats span {
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.match-stats small {
+  color: var(--muted);
+}
+
+.training-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+
+.meter-block {
+  min-width: 0;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #34443f;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.meter-track {
+  height: 10px;
+  border-radius: 99px;
+  background: #dfe8e4;
+  overflow: hidden;
+}
+
+.meter-track span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal);
+  transition: width 0.28s ease;
+}
+
+.meter-track.amber span {
+  background: var(--amber);
+}
+
+.meter-track.coral span {
+  background: var(--coral);
+}
+
+.conversation {
+  min-height: 360px;
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-height: 320px;
+  place-content: center;
+  text-align: center;
+}
+
+.empty-visual {
+  position: relative;
+  width: min(320px, 100%);
+  height: 142px;
+}
+
+.empty-visual::before,
+.empty-visual::after {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  height: 2px;
+  background: var(--line);
+}
+
+.empty-visual::before {
+  top: 58px;
+  transform: rotate(-13deg);
+}
+
+.empty-visual::after {
+  top: 80px;
+  transform: rotate(12deg);
+}
+
+.node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(23, 32, 29, 0.1);
+}
+
+.node.claim {
+  left: 0;
+  top: 34px;
+  color: var(--teal-dark);
+}
+
+.node.reason {
+  left: calc(50% - 38px);
+  top: 0;
+  color: var(--amber);
+}
+
+.node.question {
+  right: 0;
+  top: 58px;
+  color: var(--navy);
+}
+
+.message-list {
+  display: grid;
+  gap: 12px;
+}
+
+.message {
+  display: grid;
+  gap: 7px;
+  max-width: 830px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  margin-left: auto;
+  border-color: rgba(28, 124, 107, 0.35);
+  background: #f1faf7;
+}
+
+.message.ai {
+  border-color: rgba(33, 61, 99, 0.22);
+}
+
+.message.system {
+  max-width: none;
+  background: #fff8ed;
+  border-color: rgba(198, 129, 31, 0.3);
+}
+
+.message-role {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.message-body strong {
+  color: var(--teal-dark);
+}
+
+.coach-panel,
+.score-panel {
+  padding: 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ghost-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.coach-answer,
+.score-content {
+  display: grid;
+  gap: 12px;
+}
+
+.coach-answer div,
+.score-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfb;
+  padding: 12px;
+  line-height: 1.65;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.score-tile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+}
+
+.score-tile span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.score-tile strong {
+  font-size: 1.45rem;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px;
+}
+
+.composer textarea {
+  min-height: 72px;
+  max-height: 190px;
+}
+
+.composer-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  min-width: 132px;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .debate-workspace {
+    min-height: 800px;
+  }
+}
+
+@media (max-width: 720px) {
+  .setup-panel,
+  .debate-workspace {
+    padding: 14px;
+  }
+
+  .match-header,
+  .training-board,
+  .composer,
+  .stance-grid,
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .composer-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+  }
+
+  .secondary-action,
+  .primary-action.compact {
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 0.9rem;
+  }
+}

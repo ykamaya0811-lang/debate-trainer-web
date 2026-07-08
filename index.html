@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>討論トレーナー Web</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="setup-panel" aria-label="討論設定">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <h1>討論トレーナー</h1>
+            <p>反論、説明、面接対応を会話で鍛える</p>
+          </div>
+        </div>
+
+        <form id="setupForm" class="settings-form">
+          <section class="settings-group">
+            <div class="group-title">目的</div>
+            <select id="purpose">
+              <option>討論力を鍛える</option>
+              <option>反論力を鍛える</option>
+              <option>説明力を鍛える</option>
+              <option>面接対応力を鍛える</option>
+              <option>プレゼン力を鍛える</option>
+              <option>社会問題を考える力を鍛える</option>
+            </select>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-title">モード</div>
+            <div class="segmented three">
+              <label><input type="radio" name="mode" value="練習モード" /><span>練習</span></label>
+              <label><input type="radio" name="mode" value="コーチ付き練習モード" checked /><span>コーチ</span></label>
+              <label><input type="radio" name="mode" value="敵とバトルモード" /><span>バトル</span></label>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-title">強さ</div>
+            <select id="strength">
+              <option>やさしい</option>
+              <option selected>普通</option>
+              <option>強め</option>
+              <option>圧迫</option>
+              <option>ガチ論破</option>
+            </select>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-title">キャラクター</div>
+            <select id="character">
+              <option selected>冷静な弁護士</option>
+              <option>うざい評論家</option>
+              <option>厳しい先生</option>
+              <option>陽キャの論破王</option>
+              <option>王様</option>
+              <option>面接官</option>
+              <option>質問で詰めてくる人</option>
+              <option>優しいコーチ</option>
+              <option>悪魔の弁護士</option>
+            </select>
+          </section>
+
+          <section class="settings-group">
+            <div class="group-title">テーマ</div>
+            <div class="segmented two">
+              <label><input type="radio" name="themeSource" value="manual" checked /><span>自分で入力</span></label>
+              <label><input type="radio" name="themeSource" value="ai" /><span>AI案から選ぶ</span></label>
+            </div>
+
+            <select id="genre" class="theme-control">
+              <option>学校</option>
+              <option selected>社会問題</option>
+              <option>仕事・面接</option>
+              <option>テクノロジー</option>
+              <option>日常・価値観</option>
+              <option>政治・法律</option>
+              <option>環境</option>
+              <option>自由</option>
+            </select>
+
+            <textarea id="themeInput" rows="3" placeholder="例：学校でAIの利用を認めるべきか"></textarea>
+            <div id="themeSuggestions" class="theme-suggestions" hidden></div>
+          </section>
+
+          <section class="settings-group stance-grid">
+            <div>
+              <div class="group-title">あなたの立場</div>
+              <select id="userStance">
+                <option selected>賛成</option>
+                <option>反対</option>
+                <option>肯定側</option>
+                <option>否定側</option>
+                <option>応募者</option>
+              </select>
+            </div>
+            <div>
+              <div class="group-title">AIの立場</div>
+              <select id="aiStance">
+                <option>賛成</option>
+                <option selected>反対</option>
+                <option>肯定側</option>
+                <option>否定側</option>
+                <option>面接官</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="settings-group stance-grid">
+            <div>
+              <div class="group-title">時間</div>
+              <select id="timeLimit">
+                <option value="0" selected>制限なし</option>
+                <option value="180">3分</option>
+                <option value="300">5分</option>
+                <option value="600">10分</option>
+              </select>
+            </div>
+            <div>
+              <div class="group-title">口調</div>
+              <select id="toneLevel">
+                <option>やわらかめ</option>
+                <option selected>標準</option>
+                <option>鋭め</option>
+              </select>
+            </div>
+          </section>
+
+          <button class="primary-action" type="submit">討論を開始</button>
+        </form>
+      </aside>
+
+      <main class="debate-workspace">
+        <header class="match-header">
+          <div>
+            <p class="eyebrow">Current Theme</p>
+            <h2 id="activeTheme">テーマを設定してください</h2>
+            <p id="activeMeta">左の設定を選んで開始します。</p>
+          </div>
+          <div class="match-stats" aria-label="討論ステータス">
+            <div>
+              <span id="turnCount">0</span>
+              <small>発言</small>
+            </div>
+            <div>
+              <span id="timerDisplay">--:--</span>
+              <small>残り</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="training-board" aria-label="討論の状態">
+          <div class="meter-block">
+            <div class="meter-label">
+              <span>根拠</span>
+              <strong id="evidenceMeterText">0%</strong>
+            </div>
+            <div class="meter-track"><span id="evidenceMeter"></span></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label">
+              <span>具体性</span>
+              <strong id="exampleMeterText">0%</strong>
+            </div>
+            <div class="meter-track amber"><span id="exampleMeter"></span></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label">
+              <span>反論密度</span>
+              <strong id="rebuttalMeterText">0%</strong>
+            </div>
+            <div class="meter-track coral"><span id="rebuttalMeter"></span></div>
+          </div>
+        </section>
+
+        <section id="conversation" class="conversation" aria-live="polite">
+          <div class="empty-state">
+            <div class="empty-visual" aria-hidden="true">
+              <span class="node claim">主張</span>
+              <span class="node reason">理由</span>
+              <span class="node question">質問</span>
+            </div>
+            <h3>設定を選んで討論開始</h3>
+            <p>AIが反論、理由、質問を返します。困ったらコーチボタンで次の一手を確認できます。</p>
+          </div>
+        </section>
+
+        <section id="coachPanel" class="coach-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Coach</p>
+              <h3>次に言うと強い返答</h3>
+            </div>
+            <button id="closeCoach" class="ghost-button" type="button" aria-label="コーチを閉じる">閉じる</button>
+          </div>
+          <div id="coachContent"></div>
+        </section>
+
+        <section id="scorePanel" class="score-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h3>討論結果</h3>
+            </div>
+            <button id="restartButton" class="ghost-button" type="button">新しく練習</button>
+          </div>
+          <div id="scoreContent" class="score-content"></div>
+        </section>
+
+        <form id="messageForm" class="composer" aria-label="発言入力">
+          <textarea id="messageInput" rows="3" placeholder="あなたの主張を書いてください。例：私は賛成です。理由は..." disabled></textarea>
+          <div class="composer-actions">
+            <button id="coachButton" class="secondary-action" type="button" disabled>コーチ</button>
+            <button id="finishButton" class="secondary-action danger" type="button" disabled>終了して評価</button>
+            <button id="sendButton" class="primary-action compact" type="submit" disabled>送信</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
